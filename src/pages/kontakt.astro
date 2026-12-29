@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+
+const site = (await getEntry('site', 'site'))!.data;
+const threema = site.social.find((s) => s.icon === 'threema');
+---
+
+<PageLayout page="kontakt">
+  <p class="actions">
+    <a class="btn" href={`mailto:${site.email}`}>E-Mail</a>
+    {
+      threema && (
+        <>
+          <span>oder</span>
+          <a class="btn" href={threema.href} target="_blank" rel="noopener">
+            Threema
+          </a>
+        </>
+      )
+    }
+  </p>
+
+  <section aria-labelledby="elsewhere">
+    <h2 class="section-title" id="elsewhere">Woanders im Netz</h2>
+    <SocialLinks labels />
+  </section>
+</PageLayout>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin-block: 2rem 4rem;
+  }
+</style>

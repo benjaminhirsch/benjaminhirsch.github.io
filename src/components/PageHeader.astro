@@ -1,0 +1,23 @@
+---
+interface Props {
+  heading: string;
+}
+
+const { heading } = Astro.props;
+---
+
+<div class="page-header">
+  <slot name="before" />
+  <h1>{heading}</h1>
+  <slot />
+</div>
+
+<style>
+  .page-header {
+    margin-bottom: 2.5rem;
+  }
+
+  h1 {
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,10 @@
+groups:
+  - title: Sprachen
+    items: [PHP, Rust, Go, C# / .NET, JavaScript / TypeScript]
+    highlight: [PHP]
+  - title: Datenbanken / Broker
+    items: [PostgreSQL, MySQL / MariaDB, Redis, RabbitMQ]
+  - title: Cloud
+    items: [Upsun / Platform.sh, Azure, AWS]
+  - title: Sonstiges
+    items: [Git, Docker, Linux ♥, Windows, HTML, CSS]

@@ -1,0 +1,27 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+interface Props {
+  page: string;
+}
+
+const { page } = Astro.props;
+const entry = await getEntry('pages', page);
+if (!entry) throw new Error(`Seite nicht gefunden: src/content/pages/${page}.md`);
+const { Content } = await render(entry);
+const { title, description, heading } = entry.data;
+---
+
+<BaseLayout title={title} description={description}>
+  <PageHeader heading={heading ?? title} />
+  {
+    entry.body?.trim() && (
+      <div class="prose">
+        <Content />
+      </div>
+    )
+  }
+  <slot />
+</BaseLayout>

@@ -1,16 +1,22 @@
 {
-  "name": "benjaminhirsch.net",
-  "version": "1.0.0",
-  "description": "",
-  "main": "tailwind.config.js",
+  "name": "benjaminhirsch-net",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "serve": "browser-sync start --server 'src' --files 'src' --no-notify --host $LOCAL_IP --port 9000"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
   },
-  "author": "",
-  "license": "ISC",
   "dependencies": {
-    "browser-sync": "^2.27.10",
-    "http-server": "^14.1.1",
-    "tailwindcss": "^3.1.6"
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/press-start-2p": "^6.0.0",
+    "astro": "^7.5.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/blog';
+
+const posts = await getPosts();
+const years = Map.groupBy(posts, (p) => p.data.date.getFullYear());
+---
+
+<PageLayout page="blog">
+  {posts.length === 0 && <p>Noch keine Beiträge.</p>}
+  {
+    [...years].map(([year, list]) => (
+      <section aria-labelledby={`y${year}`}>
+        <h2 class="section-title" id={`y${year}`}>{year}</h2>
+        <PostList posts={list} />
+      </section>
+    ))
+  }
+</PageLayout>
+
+<style>
+  section {
+    margin-top: 3rem;
+  }
+</style>

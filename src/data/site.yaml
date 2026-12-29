@@ -1,0 +1,43 @@
+name: Benjamin Hirsch
+tagline: Softwareentwickler aus Leidenschaft
+description: Persönliche Website und Blog von Benjamin Hirsch – meist über Technisches.
+email: mail@benjaminhirsch.net
+
+# Hauptmenü
+nav:
+  - label: Blog
+    href: /blog
+  - label: Über mich
+    href: /ueber-mich
+  - label: Kontakt
+    href: /kontakt
+
+footerNav:
+  - label: Impressum
+    href: /impressum
+  - label: Datenschutz
+    href: /datenschutz
+  - label: RSS
+    href: /rss.xml
+
+# Reihenfolge = Reihenfolge auf der Seite
+social:
+  - label: GitHub
+    href: https://github.com/benjaminhirsch
+    icon: github
+  - label: Mastodon
+    href: https://mastodon.social/@benjaminhirsch
+    icon: mastodon
+    rel: me
+  - label: Bluesky
+    href: https://bsky.app/profile/benjaminhirsch.net
+    icon: bluesky
+  - label: Threema
+    href: https://threema.id/H3BRZYC9
+    icon: threema
+  - label: Discord
+    href: https://discord.com/users/b3n
+    icon: discord
+  - label: E-Mail
+    href: mailto:mail@benjaminhirsch.net
+    icon: mail

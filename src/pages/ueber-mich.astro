@@ -1,0 +1,68 @@
+---
+import { getEntry } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+
+const skills = (await getEntry('skills', 'skills'))!.data;
+---
+
+<PageLayout page="ueber-mich">
+  <section aria-labelledby="skills">
+    <h2 class="section-title" id="skills">Inventar</h2>
+    <div class="inventory">
+      {
+        skills.groups.map((group) => (
+          <div class="pixel-box">
+            <h3>{group.title}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li class:list={{ highlight: group.highlight.includes(item) }}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  section {
+    margin-top: 4rem;
+  }
+
+  .inventory {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+    gap: 1.5rem;
+  }
+
+  h3 {
+    margin-bottom: 1rem;
+    font-size: 0.65rem;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding-left: 1.2em;
+    text-indent: -1.2em;
+  }
+
+  li::before {
+    content: '▸ ';
+    color: var(--muted);
+  }
+
+  .highlight {
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .highlight::after {
+    content: ' ★';
+  }
+</style>

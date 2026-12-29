@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Seite nicht gefunden" noindex>
+  <div class="game-over">
+    <p class="code">404</p>
+    <h1>Game Over</h1>
+    <p>Diese Seite existiert nicht (mehr).</p>
+    <p><a href="/">Continue? ▸ Zur Startseite</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .game-over {
+    padding-block: 3rem;
+    text-align: center;
+  }
+
+  .code {
+    font-family: var(--font-pixel);
+    font-size: clamp(3rem, 2rem + 6vw, 6rem);
+    line-height: 1;
+    color: var(--accent);
+    text-shadow: var(--glow);
+  }
+
+  .game-over a {
+    animation: blink 1s steps(1) infinite;
+  }
+</style>
