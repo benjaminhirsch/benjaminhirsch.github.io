@@ -11,9 +11,9 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/atkinson-hyperlegible": "^6.0.0",
     "@fontsource/ibm-plex-mono": "^6.0.1",
-    "@fontsource/ibm-plex-sans": "^6.0.1",
-    "@fontsource/jersey-15": "^6.0.0",
+    "@fontsource/silkscreen": "^6.0.0",
     "astro": "^7.5.4"
   },
   "devDependencies": {

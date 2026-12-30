@@ -5,23 +5,20 @@ import Icon from './Icon.astro';
 const site = (await getEntry('site', 'site'))!.data;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+// Anzeige im HUD: aktueller Bereich als „Level“
+const level = path === '/' ? 'Start' : (site.nav.find((item) => isActive(item.href))?.label ?? '???');
 ---
 
-<header class="site-header">
-  <!-- Titelleiste des Fensters -->
-  <div class="titlebar">
+<!-- HUD wie am Automaten -->
+<header class="hud">
+  <div class="container bar">
     <a href="/" class="brand">
-      <svg class="logo-mark" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
-        <rect width="16" height="16" />
-        <path d="M3 2h7v2H3zM3 4h2v3H3zM10 4h2v3h-2zM3 7h8v2H3zM3 9h2v3H3zM11 9h2v3h-2zM3 12h9v2H3z" />
-      </svg>
+      <span class="player" aria-hidden="true">B3N</span>
       <span class="logo">{site.name}</span>
     </a>
-    <span class="controls" aria-hidden="true"><i></i><i></i><i></i></span>
-  </div>
 
-  <!-- Menüleiste -->
-  <div class="menubar">
+    <p class="level" aria-hidden="true">Level <span>{level}</span></p>
+
     <button class="toggle" type="button" aria-expanded="false" aria-controls="main-nav">
       <Icon name="menu" class="icon-open" size={16} />
       <Icon name="close" class="icon-close" size={16} />
@@ -34,7 +31,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
           site.nav.map((item) => (
             <li>
               <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
-                <span class="first">{item.label.charAt(0)}</span>{item.label.slice(1)}
+                {item.label}
               </a>
             </li>
           ))
@@ -42,10 +39,11 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
       </ul>
     </nav>
   </div>
+  <div class="stripe"></div>
 </header>
 
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>('.site-header .toggle');
+  const toggle = document.querySelector<HTMLButtonElement>('.hud .toggle');
   toggle?.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') !== 'true';
     toggle.setAttribute('aria-expanded', String(open));
@@ -54,122 +52,101 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 </script>
 
 <style>
-  .titlebar {
+  .hud {
+    background: var(--bg);
+  }
+
+  .bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.6rem var(--gutter);
-    background: var(--accent);
-    border-bottom: var(--line) solid var(--border);
+    gap: 0.75rem 1.5rem;
+    padding-block: 1rem;
+    font-family: var(--font-pixel);
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    color: var(--on-accent);
+    color: var(--strong);
     text-decoration: none;
   }
 
-  .brand:hover {
-    background: none;
+  .player {
+    padding: 0.1rem 0.4rem;
+    font-size: 0.85rem;
     color: var(--on-accent);
-  }
-
-  .logo-mark {
-    width: 2rem;
-    height: 2rem;
-    border: var(--line) solid var(--border);
-  }
-
-  .logo-mark rect {
-    fill: var(--gold);
-  }
-
-  .logo-mark path {
-    fill: #1d1a16;
+    background: var(--c2);
   }
 
   .logo {
-    font-family: var(--font-pixel);
-    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.9rem);
-    font-weight: 400;
-    letter-spacing: 0.02em;
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+    text-transform: uppercase;
   }
 
   .brand:hover .logo {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
+    color: var(--c3);
   }
 
-  /* Deko-Knöpfe rechts in der Titelleiste */
-  .controls {
-    display: flex;
-    gap: 0.4rem;
+  .level {
+    margin: 0 auto 0 0;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--muted);
   }
 
-  .controls i {
-    width: 1.1rem;
-    height: 1.1rem;
-    background: var(--surface);
-    border: var(--line) solid var(--border);
-  }
-
-  .menubar {
-    display: flex;
-    align-items: center;
-    padding: 0 calc(var(--gutter) - 0.75rem);
-    background: var(--surface-2);
-    border-bottom: var(--line) solid var(--border);
+  .level span {
+    color: var(--c4);
   }
 
   .nav ul {
     display: flex;
     flex-wrap: wrap;
+    gap: 0.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  .nav li:nth-child(1) a {
+    --c: var(--c1);
+  }
+
+  .nav li:nth-child(2) a {
+    --c: var(--c2);
+  }
+
+  .nav li:nth-child(3) a {
+    --c: var(--c3);
+  }
+
   .nav a {
     display: block;
-    padding: 0.55rem 0.75rem;
-    font-family: var(--font-pixel);
-    font-size: 1.45rem;
-    font-weight: 400;
-    color: var(--fg);
+    padding: 0.35rem 0.7rem;
+    font-size: 1rem;
+    text-transform: uppercase;
     text-decoration: none;
+    color: var(--c);
   }
 
-  /* Erster Buchstabe unterstrichen wie bei Alt-Tastenkürzeln */
-  .first {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.15em;
-  }
-
-  .nav a:hover {
-    background: var(--gold);
-    color: var(--fg);
-  }
-
+  .nav a:hover,
   .nav a[aria-current='page'] {
-    background: var(--fg);
-    color: var(--surface);
+    color: var(--on-accent);
+    background: var(--c);
   }
 
   .toggle {
     display: none;
     align-items: center;
     gap: 0.6rem;
-    padding: 0.55rem 0.75rem;
+    padding: 0.35rem 0;
     background: none;
     border: 0;
     color: var(--fg);
     font-family: var(--font-pixel);
-    font-size: 1.45rem;
+    font-size: 1rem;
+    text-transform: uppercase;
     cursor: pointer;
   }
 
@@ -182,14 +159,13 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
     display: block;
   }
 
-  @media (max-width: 640px) {
-    .controls {
+  @media (max-width: 720px) {
+    .level {
       display: none;
     }
 
-    .menubar {
-      flex-direction: column;
-      align-items: stretch;
+    .brand {
+      margin-right: auto;
     }
 
     .toggle {
@@ -198,7 +174,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 
     .nav {
       display: none;
-      padding-bottom: 0.5rem;
+      width: 100%;
     }
 
     :global(.nav-open) .nav {
@@ -207,6 +183,10 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 
     .nav ul {
       flex-direction: column;
+    }
+
+    .nav a {
+      padding: 0.7rem 0.5rem;
     }
   }
 </style>

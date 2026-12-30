@@ -3,7 +3,6 @@ import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import Icon from '../components/Icon.astro';
 import { getPosts } from '../lib/blog';
 
 const home = (await getEntry('pages', 'home'))!;
@@ -12,85 +11,80 @@ const posts = (await getPosts()).slice(0, 5);
 ---
 
 <BaseLayout>
-  <!-- Dialogbox wie in alten Rollenspielen -->
-  <section class="dialog">
-    <p class="nametag" aria-hidden="true">Benjamin</p>
-    <h1>Hi, ich heiße {home.data.heading}</h1>
+  <!-- Titelbildschirm -->
+  <section class="title-screen">
+    <p class="hello">Hi, ich heiße</p>
+    <h1>{home.data.heading}</h1>
     <div class="prose">
       <Content />
     </div>
-    <span class="next" aria-hidden="true">▼</span>
+    <SocialLinks />
+    <p class="start">
+      <a href="/blog"><span aria-hidden="true">▶</span> Press Start <span class="sr-hint">– zum Blog</span></a>
+    </p>
   </section>
 
-  <SocialLinks />
-
-  <section class="latest" aria-labelledby="latest">
+  <!-- Beiträge als Highscore-Liste -->
+  <section aria-labelledby="latest">
     <h2 class="section-title" id="latest">Neueste Beiträge</h2>
-    {posts.length ? <PostList posts={posts} /> : <p>Noch keine Beiträge – bald geht’s los.</p>}
-    <p class="more">
-      <a href="/blog">Alle Beiträge <Icon name="arrow-right" size={12} /></a>
-    </p>
+    {posts.length ? <PostList posts={posts} ranked /> : <p>Noch keine Beiträge – bald geht’s los.</p>}
+    <p class="more"><a href="/blog">Alle Beiträge →</a></p>
   </section>
 </BaseLayout>
 
 <style>
-  .dialog {
-    position: relative;
-    margin: 1.5rem 0 1.5rem;
-    padding: 2.25rem clamp(1.25rem, 1rem + 2vw, 2.5rem) 2rem;
-    background: var(--surface-2);
-    border: var(--line) solid var(--border);
-    box-shadow:
-      inset 0 0 0 4px var(--surface-2),
-      inset 0 0 0 6px var(--border),
-      6px 6px 0 var(--border);
+  .title-screen {
+    margin-bottom: clamp(3.5rem, 2rem + 6vw, 6rem);
   }
 
-  .nametag {
-    position: absolute;
-    top: 0;
-    left: clamp(1rem, 0.75rem + 2vw, 2.25rem);
-    margin: 0;
-    padding: 0.15rem 0.9rem;
-    transform: translateY(-60%);
+  .hello {
+    margin: 0 0 0.5rem;
     font-family: var(--font-pixel);
-    font-size: 1.4rem;
-    font-weight: 400;
-    color: var(--on-accent);
-    background: var(--accent);
-    border: var(--line) solid var(--border);
+    text-transform: uppercase;
+    color: var(--c4);
   }
 
   h1 {
-    margin-bottom: 1rem;
+    margin-bottom: 1.75rem;
+    font-size: clamp(3rem, 1.5rem + 7vw, 6.5rem);
+    line-height: 1;
+    text-transform: uppercase;
+    text-shadow:
+      4px 4px 0 var(--c2),
+      8px 8px 0 var(--c1);
   }
 
-  .dialog .prose {
-    margin: 0;
-    font-size: 1.15rem;
+  .title-screen .prose {
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
   }
 
-  .dialog .prose :global(p:last-child) {
-    margin-bottom: 0;
+  .start {
+    margin: 2rem 0 0;
   }
 
-  .next {
-    position: absolute;
-    right: 1.5rem;
-    bottom: 0.6rem;
-    font-size: 0.9rem;
-    color: var(--accent);
-    animation: blink 1s steps(1) infinite;
+  .start a {
+    font-family: var(--font-pixel);
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--c3);
+    animation: blink 1.2s steps(1) infinite;
   }
 
-  .latest {
-    margin-top: 3.5rem;
+  .start a:hover,
+  .start a:focus-visible {
+    animation: none;
+    color: var(--c4);
+  }
+
+  .sr-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: none;
   }
 
   .more a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
     font-weight: 700;
   }
 </style>

@@ -36,9 +36,22 @@ const skills = (await getEntry('skills', 'skills'))!.data;
     gap: 1.5rem;
   }
 
+  .pixel-box:nth-child(4n + 2) {
+    --box: var(--c2);
+  }
+
+  .pixel-box:nth-child(4n + 3) {
+    --box: var(--c3);
+  }
+
+  .pixel-box:nth-child(4n + 4) {
+    --box: var(--c4);
+  }
+
   h3 {
     margin-bottom: 0.75rem;
-    font-size: 1.6rem;
+    font-size: 1.05rem;
+    color: var(--box);
   }
 
   ul {
@@ -54,16 +67,16 @@ const skills = (await getEntry('skills', 'skills'))!.data;
 
   li::before {
     content: '▸ ';
-    color: var(--accent);
+    color: var(--box);
   }
 
   .highlight {
     font-weight: 700;
-    color: var(--accent);
+    color: var(--strong);
   }
 
   .highlight::after {
     content: ' ★';
-    color: var(--gold);
+    color: var(--c3);
   }
 </style>
