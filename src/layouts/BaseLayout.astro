@@ -1,8 +1,9 @@
 ---
-import '@fontsource/press-start-2p/400.css';
+import '@fontsource/jersey-15/400.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/400-italic.css';
+import '@fontsource/ibm-plex-sans/700.css';
 import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/400-italic.css';
-import '@fontsource/ibm-plex-mono/700.css';
 import '../styles/global.css';
 import { getEntry } from 'astro:content';
 import Header from '../components/Header.astro';
@@ -52,7 +53,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#main">Zum Inhalt springen</a>
-    <div class="screen">
+    <div class="window">
       <Header />
       <main id="main">
         <slot />

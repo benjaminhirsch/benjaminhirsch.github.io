@@ -37,8 +37,8 @@ const skills = (await getEntry('skills', 'skills'))!.data;
   }
 
   h3 {
-    margin-bottom: 1rem;
-    font-size: 0.65rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.6rem;
   }
 
   ul {
@@ -54,7 +54,7 @@ const skills = (await getEntry('skills', 'skills'))!.data;
 
   li::before {
     content: '▸ ';
-    color: var(--muted);
+    color: var(--accent);
   }
 
   .highlight {
@@ -64,5 +64,6 @@ const skills = (await getEntry('skills', 'skills'))!.data;
 
   .highlight::after {
     content: ' ★';
+    color: var(--gold);
   }
 </style>

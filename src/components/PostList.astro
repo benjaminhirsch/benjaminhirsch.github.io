@@ -32,19 +32,46 @@ const { posts, teaser = true } = Astro.props;
   }
 
   li {
+    position: relative;
     display: grid;
     grid-template-columns: 11ch 1fr;
     gap: 0.25rem 1.5rem;
     padding-block: 0.9rem;
-    border-bottom: 1px dashed var(--border);
+    border-bottom: 2px dashed var(--border);
+  }
+
+  li:last-child {
+    border-bottom: 0;
+  }
+
+  /* Auswahlpfeil wie im Spielmenü */
+  li::before {
+    content: '▶';
+    position: absolute;
+    left: -1.4rem;
+    top: 0.9rem;
+    color: var(--accent);
+    opacity: 0;
+  }
+
+  li:hover::before,
+  li:focus-within::before {
+    opacity: 1;
   }
 
   time {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 1.9;
     color: var(--muted);
   }
 
   a {
-    font-weight: 700;
+    font-family: var(--font-pixel);
+    font-size: 1.65rem;
+    line-height: 1.2;
+    font-weight: 400;
+    text-decoration: none;
   }
 
   p {
