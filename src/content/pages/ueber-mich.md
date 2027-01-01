@@ -35,7 +35,7 @@ Columbus Interactive GmbH. Mit dem Wachstum des Unternehmens stieg ich schnell z
 auf. Seitdem verantworte ich als Teil der Geschäftsleitung die gesamte Entwicklungsabteilung und die
 strategische Ausrichtung des Unternehmens mit Schwerpunkt auf Programmierung und Entwicklung.
 
-**2025** war es dann Zeit für etwas neues und ich wechselte zurück in die reine Softwareentwicklung - 
+**2026** war es dann Zeit für etwas neues und ich wechselte zurück in die reine Softwareentwicklung - 
 dieses Mal im Bereich der privaten Krankenversicherungen, zur PSP Sofware GmbH in Ravenburg. Dort bin ich 
 unter anderem für die modernisierung der bestehenden Code-Basis sowie für zukünftige technische Ausrichtung 
 verantwortlich.
