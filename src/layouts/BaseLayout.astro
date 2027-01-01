@@ -64,6 +64,13 @@ const ogImage = new URL(image, Astro.site);
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
     {site.fediverse && <meta name="fediverse:creator" content={site.fediverse} />}
+
+    <!-- Besucherstatistik ohne Cookies (GoatCounter), nur im Live-Build -->
+    {
+      import.meta.env.PROD && (
+        <script is:inline data-goatcounter="https://b3n.goatcounter.com/count" async src="https://gc.zgo.at/count.js" />
+      )
+    }
   </head>
   <body>
     <a class="skip-link" href="#main">Zum Inhalt springen</a>

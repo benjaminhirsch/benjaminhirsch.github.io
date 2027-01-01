@@ -6,8 +6,9 @@ heading: Datenschutzerklärung
 Stand: 1. Januar 2027
 
 Diese Website ist eine private, rein statische Seite. Es gibt keine Benutzerkonten, keine
-Kommentarfunktion, keine Cookies, kein Tracking und keine eingebetteten Inhalte von Drittanbietern.
-Auch die Schriftarten werden direkt von dieser Website geladen.
+Kommentarfunktion, keine Cookies und keine eingebetteten Inhalte von Drittanbietern. Auch die
+Schriftarten werden direkt von dieser Website geladen. Für eine einfache, anonyme Besucherstatistik
+nutze ich GoatCounter (siehe unten).
 
 ## Verantwortlicher
 
@@ -29,6 +30,24 @@ zertifiziert; für die Übermittlung besteht damit ein Angemessenheitsbeschluss 
 
 Weitere Informationen findest du in der
 [Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
+
+## Besucherstatistik mit GoatCounter
+
+Um zu sehen, welche Seiten wie oft aufgerufen werden, nutze ich den Statistikdienst
+[GoatCounter](https://www.goatcounter.com). Beim Aufruf einer Seite lädt dein Browser ein kleines
+Skript von GoatCounter und übermittelt dabei die aufgerufene Adresse, die verweisende Seite
+(Referrer), Browser- und Betriebssystemangaben, die Bildschirmgröße sowie deine IP-Adresse.
+
+GoatCounter setzt keine Cookies und speichert nichts auf deinem Gerät. Die IP-Adresse wird nicht
+gespeichert; sie dient nur dazu, grob das Land zu bestimmen und – zusammen mit den Browserangaben als
+kurzlebiger, nicht rückverfolgbarer Hashwert – mehrfache Aufrufe nicht doppelt zu zählen. Es werden
+keine Profile gebildet und keine Daten mit anderen Websites verknüpft. Ich sehe nur zusammengefasste
+Zahlen.
+
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt darin, zu
+erfahren, welche Inhalte gelesen werden. Du kannst die Erfassung verhindern, indem du JavaScript
+deaktivierst oder einen Werbe- bzw. Trackingblocker nutzt. Weitere Informationen findest du in der
+[Datenschutzerklärung von GoatCounter](https://www.goatcounter.com/help/privacy).
 
 ## Kontakt per E-Mail
 
