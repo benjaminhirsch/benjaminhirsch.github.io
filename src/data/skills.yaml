@@ -1,10 +1,12 @@
 groups:
   - title: Sprachen
-    items: [PHP, Rust, Go, C# / .NET, JavaScript / TypeScript]
+    items: [PHP, Go, C# / .NET, TypeScript]
     highlight: [PHP]
-  - title: Datenbanken / Broker
+  - title: Services
     items: [PostgreSQL, MySQL / MariaDB, Redis, RabbitMQ]
-  - title: Cloud
+    highlight: [PostgreSQL]
+  - title: Dienste
     items: [Upsun / Platform.sh, Azure, AWS]
   - title: Sonstiges
-    items: [Git, Docker, Linux ♥, Windows, HTML, CSS]
+    items: [Git, Docker, Linux, Windows, HTML, CSS]
+    highlight: [Docker, Linux]

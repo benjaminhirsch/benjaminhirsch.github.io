@@ -6,7 +6,7 @@ const site = (await getEntry('site', 'site'))!.data;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 // Anzeige im HUD: aktueller Bereich als „Level“
-const level = path === '/' ? 'Start' : (site.nav.find((item) => isActive(item.href))?.label ?? '???');
+const level = path === '/' ? 'Start' : (site.nav.find((item) => isActive(item.href))?.label ?? (site.footerNav.find((item) => isActive(item.href))?.label ?? '???'));
 ---
 
 <!-- HUD wie am Automaten -->

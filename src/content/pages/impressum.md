@@ -2,7 +2,7 @@
 title: Impressum
 ---
 
-## Diensteanbieter
+## Verantwortlich für den Inhalt
 
 Benjamin Hirsch
 

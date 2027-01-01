@@ -3,7 +3,7 @@ title: Datenschutz
 heading: Datenschutzerklärung
 ---
 
-Stand: 29. Dezember 2026
+Stand: 1. Januar 2027
 
 Diese Website ist eine private, rein statische Seite. Es gibt keine Benutzerkonten, keine
 Kommentarfunktion, keine Cookies, kein Tracking und keine eingebetteten Inhalte von Drittanbietern.
@@ -11,7 +11,8 @@ Auch die Schriftarten werden direkt von dieser Website geladen.
 
 ## Verantwortlicher
 
-Benjamin Hirsch, E-Mail: [mail@benjaminhirsch.net](mailto:mail@benjaminhirsch.net)
+Benjamin Hirsch<br>
+E-Mail: [mail@benjaminhirsch.net](mailto:mail@benjaminhirsch.net)
 
 ## Hosting
 
@@ -21,6 +22,10 @@ Datum und Uhrzeit des Abrufs, die aufgerufene Adresse sowie Browser- und Betrieb
 (Server-Logfiles). Das dient der sicheren und stabilen Auslieferung der Website. Rechtsgrundlage ist
 Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in einer zuverlässigen Bereitstellung
 dieser Website. Ich selbst habe keinen Zugriff auf diese Logfiles.
+
+Dabei können Daten in die USA übermittelt werden. GitHub ist unter dem EU-US Data Privacy Framework
+zertifiziert; für die Übermittlung besteht damit ein Angemessenheitsbeschluss der EU-Kommission
+(Art. 45 DSGVO).
 
 Weitere Informationen findest du in der
 [Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
