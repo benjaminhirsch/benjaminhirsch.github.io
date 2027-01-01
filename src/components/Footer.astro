@@ -2,12 +2,6 @@
 import { getEntry } from 'astro:content';
 
 const site = (await getEntry('site', 'site'))!.data;
-
-// Farbschemata für die Vergleichsphase – nach der Entscheidung entfernen
-const themes = [
-  { id: 'arcade', label: 'Arcade' },
-  { id: 'tag', label: 'Tag' },
-];
 ---
 
 <footer class="site-footer">
@@ -20,29 +14,8 @@ const themes = [
         {site.footerNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
     </nav>
-
-    <label class="theme-switch">
-      Farbschema
-      <select id="theme-select">
-        {themes.map((t) => <option value={t.id}>{t.label}</option>)}
-      </select>
-    </label>
   </div>
 </footer>
-
-<script>
-  const select = document.querySelector<HTMLSelectElement>('#theme-select');
-  if (select) {
-    const current = document.documentElement.dataset.theme;
-    select.value = [...select.options].some((o) => o.value === current) ? current! : 'arcade';
-    select.addEventListener('change', () => {
-      document.documentElement.dataset.theme = select.value;
-      try {
-        localStorage.setItem('theme', select.value);
-      } catch {}
-    });
-  }
-</script>
 
 <style>
   .site-footer {
@@ -79,19 +52,5 @@ const themes = [
 
   a:hover {
     color: var(--c1);
-  }
-
-  .theme-switch {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  select {
-    font: inherit;
-    color: var(--fg);
-    background: var(--surface);
-    border: 2px solid var(--border);
-    padding: 0.1rem 0.3rem;
   }
 </style>

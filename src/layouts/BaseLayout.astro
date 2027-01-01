@@ -42,14 +42,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-
-    <!-- Gewähltes Farbschema vor dem ersten Rendern setzen (kein Aufblitzen) -->
-    <script is:inline>
-      try {
-        const theme = localStorage.getItem('theme');
-        if (theme) document.documentElement.dataset.theme = theme;
-      } catch {}
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Zum Inhalt springen</a>
