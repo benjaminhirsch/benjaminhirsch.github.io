@@ -19,7 +19,13 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.teaser} type="article">
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.teaser}
+  type="article"
+  image={`/og/${entry.id}.png`}
+  published={entry.data.date}
+>
   <article>
     <PageHeader heading={entry.data.title}>
       <a slot="before" class="back" href="/blog"><Icon name="arrow-left" size={12} /> Alle Beiträge</a>

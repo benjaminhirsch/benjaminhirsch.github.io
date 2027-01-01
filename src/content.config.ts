@@ -36,6 +36,8 @@ const site = defineCollection({
     tagline: z.string(),
     description: z.string(),
     email: z.string(),
+    // Mastodon-Konto für die Autorenzeile unter Link-Vorschauen, z. B. "@name@mastodon.social"
+    fediverse: z.string().optional(),
     nav: z.array(link),
     footerNav: z.array(link),
     social: z.array(

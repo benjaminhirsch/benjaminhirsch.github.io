@@ -3,6 +3,9 @@ tagline: Softwareentwickler aus Leidenschaft
 description: Persönliche Website und Blog von Benjamin Hirsch – meist über Technisches.
 email: mail@benjaminhirsch.net
 
+# Mastodon-Konto für „Mehr von …“ unter Link-Vorschauen auf Mastodon
+fediverse: "@benjaminhirsch@mastodon.social"
+
 # Hauptmenü
 nav:
   - label: Blog

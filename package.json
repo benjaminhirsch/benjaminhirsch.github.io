@@ -14,7 +14,9 @@
     "@fontsource/atkinson-hyperlegible": "^6.0.0",
     "@fontsource/ibm-plex-mono": "^6.0.1",
     "@fontsource/silkscreen": "^6.0.0",
-    "astro": "^7.5.4"
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^7.5.4",
+    "satori": "^0.67.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

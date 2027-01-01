@@ -46,6 +46,13 @@ Mit `draft: true` im Kopf wird ein Beitrag nicht veröffentlicht. Bilder am best
 Datei legen (z. B. `src/content/blog/mein-artikel/bild.png`) und relativ einbinden:
 `![Beschreibung](./mein-artikel/bild.png)`.
 
+### Vorschaubilder für Social Media
+
+Beim Build entsteht für jeden Beitrag automatisch ein Vorschaubild (`/og/<dateiname>.png`, 1200 × 630)
+mit Titel, Datum und Tags – das zeigen Discord, Mastodon, Bluesky & Co. beim Teilen an. Alle anderen
+Seiten nutzen `/og.png`. Das Aussehen steht in `src/lib/og.ts` (Satori + resvg); die dafür nötigen
+Schriften liegen als TTF in `src/assets/og-fonts` (SIL Open Font License).
+
 ## Lokale Entwicklung
 
 Voraussetzung: Node.js 22.23.4 oder neuer (im CI läuft Node 24).
