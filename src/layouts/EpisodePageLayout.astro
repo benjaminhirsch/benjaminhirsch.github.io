@@ -1,0 +1,108 @@
+---
+/**
+ * Eine Seite einer Folgenliste (buffedCast-Jahr, buffedShow-Nummernblock):
+ * Zurück-Link, Überschrift, Seitenauswahl, Liste (Slot) und Blättern.
+ */
+import BaseLayout from './BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import EpisodeNav, { type NavItem } from '../components/EpisodeNav.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  meta: string;
+  back: NavItem;
+  nav: NavItem[];
+  navLabel: string;
+  current: string;
+  /** Hinweis auf der letzten Seite, wo es die weiteren Folgen gibt */
+  more: { text: string; href: string; label: string };
+}
+
+const { title, description, meta, back, nav, navLabel, current, more } = Astro.props;
+const index = nav.findIndex((item) => item.href === current);
+const prev = nav[index - 1];
+const next = nav[index + 1];
+---
+
+<BaseLayout title={title} description={description}>
+  <PageHeader heading={title}>
+    <a slot="before" class="back" href={back.href}><Icon name="arrow-left" size={12} /> {back.label}</a>
+    <p class="meta">{meta}</p>
+  </PageHeader>
+
+  <EpisodeNav items={nav} current={current} label={navLabel} />
+
+  <ul class="episodes">
+    <slot />
+  </ul>
+
+  {
+    !next && (
+      <p class="pixel-box more">
+        {more.text} <a href={more.href}>{more.label} ↗</a>
+      </p>
+    )
+  }
+
+  <nav class="pager" aria-label="Blättern">
+    {
+      prev && (
+        <a href={prev.href} rel="prev">
+          <Icon name="arrow-left" size={12} /> {prev.label}
+        </a>
+      )
+    }
+    {
+      next && (
+        <a class="next" href={next.href} rel="next">
+          {next.label} <Icon name="arrow-right" size={12} />
+        </a>
+      )
+    }
+  </nav>
+</BaseLayout>
+
+<script>
+  // Nachgeladene Schriften verschieben das Layout – danach erneut zur verlinkten Folge springen
+  if (location.hash.length > 1) {
+    document.fonts.ready.then(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
+  }
+</script>
+
+<style>
+  .meta {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+  }
+
+  .episodes {
+    margin-top: 2rem;
+  }
+
+  .more {
+    --box: var(--c2);
+    margin-top: 3rem;
+  }
+
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 3px solid var(--border);
+    font-family: var(--font-pixel);
+  }
+
+  .pager a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .next {
+    margin-left: auto;
+  }
+</style>

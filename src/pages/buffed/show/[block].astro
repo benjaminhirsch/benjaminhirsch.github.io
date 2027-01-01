@@ -1,0 +1,38 @@
+---
+import type { GetStaticPaths } from 'astro';
+import EpisodePageLayout from '../../../layouts/EpisodePageLayout.astro';
+import VideoFacade from '../../../components/VideoFacade.astro';
+import { getShowBlocks, pad } from '../../../lib/buffed';
+
+export const getStaticPaths = (async () => {
+  const blocks = await getShowBlocks();
+  const nav = blocks.map(({ href, label }) => ({ href, label }));
+  return blocks.map((page) => ({ params: { block: page.slug }, props: { page, nav } }));
+}) satisfies GetStaticPaths;
+
+const { page, nav } = Astro.props;
+const { label, href, episodes } = page;
+---
+
+<EpisodePageLayout
+  title={`buffedShow ${label}`}
+  description={`Die buffedShow-Folgen ${label} aus der Retro-Playlist von buffed.de – direkt im Browser ansehen.`}
+  meta={`${episodes.length} Videos`}
+  back={{ href: '/buffed/show', label: 'buffedShow' }}
+  nav={nav}
+  navLabel="buffedShow nach Folgennummer"
+  current={href}
+  more={{
+    text: 'Hier endet die Sammlung mit Ende 2009. Alle weiteren Folgen bis 2014 findest du in der',
+    href: 'https://www.youtube.com/playlist?list=PL5EixOSLVhkjTXYIFFeiEjg17g7tmqqT4',
+    label: 'buffedShow[Retro]-Playlist auf YouTube',
+  }}
+>
+  {
+    episodes.map((v) => (
+      <li id={v.id}>
+        <VideoFacade videoId={v.data.videoId} title={v.data.title} label={pad(v.data.number ?? 0)} />
+      </li>
+    ))
+  }
+</EpisodePageLayout>

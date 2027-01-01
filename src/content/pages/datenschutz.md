@@ -6,9 +6,9 @@ heading: Datenschutzerklärung
 Stand: 1. Januar 2027
 
 Diese Website ist eine private, rein statische Seite. Es gibt keine Benutzerkonten, keine
-Kommentarfunktion, keine Cookies und keine eingebetteten Inhalte von Drittanbietern. Auch die
-Schriftarten werden direkt von dieser Website geladen. Für eine einfache, anonyme Besucherstatistik
-nutze ich GoatCounter (siehe unten).
+Kommentarfunktion und keine Cookies. Auch die Schriftarten werden direkt von dieser Website geladen.
+Für eine einfache, anonyme Besucherstatistik nutze ich GoatCounter (siehe unten). Videos von YouTube
+und Podcast-Folgen von buffed.de werden erst geladen, wenn du sie aktiv abspielst.
 
 ## Verantwortlicher
 
@@ -48,6 +48,28 @@ Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse lieg
 erfahren, welche Inhalte gelesen werden. Du kannst die Erfassung verhindern, indem du JavaScript
 deaktivierst oder einen Werbe- bzw. Trackingblocker nutzt. Weitere Informationen findest du in der
 [Datenschutzerklärung von GoatCounter](https://www.goatcounter.com/help/privacy).
+
+## Videos von YouTube
+
+In der Rubrik „buffed“ binde ich Videos von YouTube ein, einem Dienst der Google Ireland Limited,
+Gordon House, Barrow Street, Dublin 4, Irland. Bis zu deinem Klick auf ein Video wird nichts von
+YouTube geladen – du siehst nur einen Platzhalter dieser Website. Erst wenn du auf den Platzhalter
+klickst, wird das Video im erweiterten Datenschutzmodus (youtube-nocookie.com) geladen. Dabei werden
+unter anderem deine IP-Adresse, die aufgerufene Seite und Browserangaben an YouTube übertragen;
+YouTube kann außerdem Cookies oder ähnliche Technologien auf deinem Gerät einsetzen. Eine
+Übermittlung in die USA ist möglich; Google ist unter dem EU-US Data Privacy Framework zertifiziert.
+
+Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1
+TDDDG). Weitere Informationen findest du in der
+[Datenschutzerklärung von Google](https://policies.google.com/privacy?hl=de).
+
+## Podcast-Folgen von buffed.de
+
+Die Folgen des buffedCast werden direkt von den Servern von buffed.de abgespielt. Die Audiodatei
+wird erst geladen, wenn du auf Abspielen drückst. Dabei werden deine IP-Adresse und Browserangaben an
+den Betreiber von buffed.de übertragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein
+berechtigtes Interesse liegt darin, die Folgen direkt auf dieser Website abspielbar zu machen. Es
+gilt die Datenschutzerklärung von [buffed.de](https://www.buffed.de).
 
 ## Kontakt per E-Mail
 

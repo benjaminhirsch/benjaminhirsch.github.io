@@ -15,7 +15,9 @@ const { title, description, heading } = entry.data;
 ---
 
 <BaseLayout title={title} description={description}>
-  <PageHeader heading={heading ?? title} />
+  <PageHeader heading={heading ?? title}>
+    <slot name="before" slot="before" />
+  </PageHeader>
   {
     entry.body?.trim() && (
       <div class="prose">

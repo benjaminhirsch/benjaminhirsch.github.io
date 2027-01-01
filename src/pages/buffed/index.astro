@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { getCastYears } from '../../lib/buffed';
+
+const show = await getCollection('buffedShow');
+const cast = await getCollection('buffedCast');
+const castYears = (await getCastYears()).map((y) => y.year);
+const castRange = castYears.length ? ` · ${castYears[0]}–${castYears.at(-1)}` : '';
+---
+
+<PageLayout page="buffed">
+  <div class="formats">
+    <a class="pixel-box format" href="/buffed/show">
+      <span class="kind">Video</span>
+      <span class="name">buffedShow [Retro]</span>
+      <span class="count">{show.length} Videos</span>
+      <span class="go">▶ Ansehen</span>
+    </a>
+    <a class="pixel-box format" href="/buffed/cast">
+      <span class="kind">Podcast</span>
+      <span class="name">buffedCast</span>
+      <span class="count">{cast.length} Folgen{castRange}</span>
+      <span class="go">▶ Anhören</span>
+    </a>
+  </div>
+</PageLayout>
+
+<style>
+  .formats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .format {
+    display: grid;
+    gap: 0.5rem;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .format + .format {
+    --box: var(--c2);
+  }
+
+  .kind,
+  .go {
+    font-family: var(--font-pixel);
+    font-size: 0.85rem;
+    color: var(--c3);
+  }
+
+  .name {
+    font-family: var(--font-pixel);
+    font-size: 1.4rem;
+    color: var(--strong);
+  }
+
+  .count {
+    color: var(--muted);
+  }
+
+  .go {
+    margin-top: 0.5rem;
+    color: var(--box);
+  }
+
+  .format:hover {
+    transform: translate(-2px, -2px);
+  }
+
+  .format:hover .go {
+    color: var(--c4);
+  }
+</style>

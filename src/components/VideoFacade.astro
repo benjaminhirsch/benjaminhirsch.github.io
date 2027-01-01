@@ -1,0 +1,135 @@
+---
+/**
+ * YouTube-Video mit Zwei-Klick-Lösung: Bis zum Klick wird nichts von YouTube geladen.
+ * Ohne JavaScript ist der Platzhalter ein normaler Link zu YouTube.
+ */
+interface Props {
+  videoId: string;
+  title: string;
+  /** Anzeige im „Bildschirm“, z. B. 042 */
+  label: string;
+}
+
+const { videoId, title, label } = Astro.props;
+---
+
+<div class="video" data-video={videoId} data-video-title={title}>
+  <a class="tv" href={`https://www.youtube.com/watch?v=${videoId}`} aria-label={`Video abspielen: ${title}`}>
+    <span class="crt" aria-hidden="true">
+      <span class="no">{label}</span>
+      <span class="play">▶</span>
+    </span>
+  </a>
+  <p class="title">{title}</p>
+</div>
+
+<script>
+  // Klick auf den Platzhalter → YouTube (erweiterter Datenschutzmodus) laden
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('.video .tv');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const box = link.closest<HTMLElement>('.video')!;
+    event.preventDefault();
+
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?autoplay=1&rel=0`;
+    frame.title = box.dataset.videoTitle ?? 'YouTube-Video';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+
+    const player = document.createElement('div');
+    player.className = 'player';
+    player.append(frame);
+    box.classList.add('is-playing');
+    box.append(player);
+    frame.focus();
+  });
+</script>
+
+<style>
+  .video {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .tv {
+    display: block;
+    padding: 5px;
+    text-decoration: none;
+    background: var(--surface-2);
+    border: 3px solid var(--border);
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--c1) 30%, transparent);
+  }
+
+  .crt {
+    position: relative;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    aspect-ratio: 16 / 9;
+    padding: 0.35rem 0.5rem;
+    font-family: var(--font-pixel);
+    color: var(--c1);
+    /* Scanlines */
+    background:
+      repeating-linear-gradient(0deg, rgb(0 0 0 / 0.35) 0 2px, transparent 2px 4px),
+      radial-gradient(circle at 50% 40%, #1d2a5a, var(--bg) 75%);
+  }
+
+  .no {
+    align-self: flex-start;
+    font-size: 0.85rem;
+  }
+
+  .play {
+    align-self: flex-end;
+    font-size: 1.1rem;
+    color: var(--c3);
+  }
+
+  .tv:hover,
+  .tv:focus-visible {
+    border-color: var(--c3);
+  }
+
+  .tv:hover .play {
+    color: var(--c4);
+  }
+
+  .title {
+    margin: 0;
+  }
+
+  /* Nach dem Klick: Titel oben, Player in voller Breite darunter */
+  .is-playing {
+    grid-template-columns: 1fr;
+  }
+
+  .is-playing .tv {
+    display: none;
+  }
+
+  .video :global(.player) {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+    border: 3px solid var(--c1);
+    background: #000;
+  }
+
+  .video :global(.player iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (max-width: 480px) {
+    .video {
+      grid-template-columns: 5.5rem 1fr;
+    }
+  }
+</style>

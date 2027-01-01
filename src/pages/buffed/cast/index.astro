@@ -1,0 +1,16 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import EpisodeTiles from '../../../components/EpisodeTiles.astro';
+import Icon from '../../../components/Icon.astro';
+import { getCastYears, numberRange } from '../../../lib/buffed';
+
+const items = (await getCastYears()).map(({ year, href, episodes }) => {
+  const range = numberRange(episodes);
+  return { href, title: String(year), info: `${episodes.length} Folgen${range && ` · ${range}`}` };
+});
+---
+
+<PageLayout page="buffed-cast">
+  <a slot="before" class="back" href="/buffed"><Icon name="arrow-left" size={12} /> buffed</a>
+  <EpisodeTiles items={items} action="Anhören" />
+</PageLayout>

@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const blog = defineCollection({
@@ -64,4 +64,26 @@ const skills = defineCollection({
   }),
 });
 
-export const collections = { blog, pages, site, skills };
+// Rubrik „buffed“ – erzeugt mit scripts/import-buffed.mjs
+const buffedShow = defineCollection({
+  loader: file('src/data/buffed/show.json'),
+  schema: z.object({
+    videoId: z.string(),
+    number: z.number().nullable(),
+    order: z.number(),
+    title: z.string(),
+  }),
+});
+
+const buffedCast = defineCollection({
+  loader: file('src/data/buffed/cast.json'),
+  schema: z.object({
+    number: z.number().nullable(),
+    title: z.string(),
+    date: z.coerce.date(),
+    audio: z.url(),
+    url: z.url(),
+  }),
+});
+
+export const collections = { blog, pages, site, skills, buffedShow, buffedCast };

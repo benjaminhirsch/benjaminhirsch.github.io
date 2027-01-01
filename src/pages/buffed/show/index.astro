@@ -1,0 +1,17 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import EpisodeTiles from '../../../components/EpisodeTiles.astro';
+import Icon from '../../../components/Icon.astro';
+import { getShowBlocks } from '../../../lib/buffed';
+
+const items = (await getShowBlocks()).map(({ href, label, episodes }) => ({
+  href,
+  title: label,
+  info: `${episodes.length} Videos`,
+}));
+---
+
+<PageLayout page="buffed-show">
+  <a slot="before" class="back" href="/buffed"><Icon name="arrow-left" size={12} /> buffed</a>
+  <EpisodeTiles items={items} action="Ansehen" />
+</PageLayout>

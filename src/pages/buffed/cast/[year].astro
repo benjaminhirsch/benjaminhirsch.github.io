@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths } from 'astro';
+import EpisodePageLayout from '../../../layouts/EpisodePageLayout.astro';
+import AudioEpisode from '../../../components/AudioEpisode.astro';
+import { getCastYears, numberRange } from '../../../lib/buffed';
+
+export const getStaticPaths = (async () => {
+  const years = await getCastYears();
+  const nav = years.map(({ year, href }) => ({ href, label: String(year) }));
+  return years.map((page) => ({ params: { year: String(page.year) }, props: { page, nav } }));
+}) satisfies GetStaticPaths;
+
+const { page, nav } = Astro.props;
+const { year, href, episodes } = page;
+const range = numberRange(episodes);
+---
+
+<EpisodePageLayout
+  title={`buffedCast ${year}`}
+  description={`Alle ${episodes.length} Folgen des buffedCast aus ${year} – direkt im Browser anhören.`}
+  meta={`${episodes.length} Folgen${range && ` · ${range}`}`}
+  back={{ href: '/buffed/cast', label: 'buffedCast' }}
+  nav={nav}
+  navLabel="buffedCast nach Jahr"
+  current={href}
+  more={{
+    text: 'Hier endet die Sammlung mit Ende 2009. Alle weiteren Folgen findest du im',
+    href: 'https://www.buffed.de/buffedCast-Thema-235271/Archiv/',
+    label: 'buffedCast-Archiv auf buffed.de',
+  }}
+>
+  {
+    episodes.map((e) => (
+      <li id={e.id}>
+        <AudioEpisode title={e.data.title} date={e.data.date} audio={e.data.audio} url={e.data.url} />
+      </li>
+    ))
+  }
+</EpisodePageLayout>

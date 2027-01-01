@@ -1,0 +1,67 @@
+---
+/** Kacheln zu den Folgenseiten (Jahre beim Cast, Nummernblöcke bei der Show) */
+interface Props {
+  items: { href: string; title: string; info: string }[];
+  action: string;
+}
+
+const { items, action } = Astro.props;
+---
+
+<ul class="tiles">
+  {
+    items.map((item, i) => (
+      <li>
+        <a class="pixel-box tile" href={item.href} style={`--box: var(--c${(i % 4) + 1})`}>
+          <span class="name">{item.title}</span>
+          <span class="info">{item.info}</span>
+          <span class="go">▶ {action}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tile {
+    display: grid;
+    gap: 0.5rem;
+    height: 100%;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .name {
+    font-family: var(--font-pixel);
+    font-size: 1.6rem;
+    color: var(--strong);
+  }
+
+  .info {
+    color: var(--muted);
+  }
+
+  .go {
+    margin-top: 0.5rem;
+    font-family: var(--font-pixel);
+    font-size: 0.85rem;
+    color: var(--box);
+  }
+
+  .tile:hover {
+    transform: translate(-2px, -2px);
+  }
+
+  .tile:hover .go {
+    color: var(--c4);
+  }
+</style>

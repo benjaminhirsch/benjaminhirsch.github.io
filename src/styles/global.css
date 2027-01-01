@@ -330,3 +330,34 @@ p {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   Folgenlisten (Rubrik buffed)
+   ========================================================================== */
+
+.episodes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.episodes > li {
+  padding-block: 1rem;
+  scroll-margin-top: 1rem;
+}
+
+.episodes > li + li {
+  border-top: 2px dotted var(--border);
+}
+
+.episodes > li:target {
+  outline: 3px solid var(--c3);
+  outline-offset: 0.5rem;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}

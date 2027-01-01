@@ -19,6 +19,7 @@ Items und Spells. Schon früh in der Entwicklung stießen zwei Freunde zum Proje
 buffed.de, ergänzt um eine eigene Redaktion. Auf der Games Convention in Leipzig ging buffed im
 August 2006 an den Start. Damals gehörte buffed.de zu den größten Websites Deutschlands, mit
 Millionen Nutzern im Monat ([mehr dazu bei Wikipedia](https://de.wikipedia.org/wiki/Buffed)).
+Einige Folgen von buffedShow und buffedCast aus dieser Zeit habe ich [hier gesammelt](/buffed).
 
 In dieser Zeit bin ich von Ravensburg nach Fürth bei Nürnberg gezogen.
 

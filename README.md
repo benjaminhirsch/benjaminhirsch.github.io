@@ -53,6 +53,22 @@ mit Titel, Datum und Tags – das zeigen Discord, Mastodon, Bluesky & Co. beim T
 Seiten nutzen `/og.png`. Das Aussehen steht in `src/lib/og.ts` (Satori + resvg); die dafür nötigen
 Schriften liegen als TTF in `src/assets/og-fonts` (SIL Open Font License).
 
+### Rubrik „buffed“ (buffedShow & buffedCast)
+
+Die Folgenlisten liegen in `src/data/buffed/show.json` (YouTube-Playlist buffedShow[Retro]) und
+`src/data/buffed/cast.json` (buffedCast bis Ende 2009). Erzeugt werden sie mit dem Import-Skript, das
+nur bei Bedarf manuell läuft – das Ergebnis wird committet:
+
+```sh
+node scripts/import-buffed.mjs         # Show und Cast
+node scripts/import-buffed.mjs show    # nur die Show
+node scripts/import-buffed.mjs cast    # nur den Cast (dauert ein paar Minuten)
+```
+
+Übernommen werden nur die Folgen bis Ende 2009: beim Cast per Datum (`CAST_UNTIL`), bei der Show
+per Folgennummer (`SHOW_UNTIL`, die Playlist enthält keine Originaldaten). Videos werden erst nach
+einem Klick von YouTube (youtube-nocookie.com) geladen, MP3s erst beim Abspielen von cast.buffed.de.
+
 ## Lokale Entwicklung
 
 Voraussetzung: Node.js 22.23.4 oder neuer (im CI läuft Node 24).

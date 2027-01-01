@@ -10,6 +10,8 @@ fediverse: "@benjaminhirsch@mastodon.social"
 nav:
   - label: Blog
     href: /blog
+  - label: buffed
+    href: /buffed
   - label: Über mich
     href: /ueber-mich
   - label: Kontakt
